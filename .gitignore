@@ -20,3 +20,6 @@ __pycache__/
 *.pyc
 # Jupyter
 .ipynb_checkpoints/
+# MLflow local tracking
+mlruns/
+mlflow.db
