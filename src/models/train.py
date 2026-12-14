@@ -53,3 +53,18 @@ def train(config: dict):
     with open("models/metrics.json", "w") as f:
         json.dump(metrics, f, indent=2)
     return rmse, movie_means
+
+# Enregistrement de l’expérience avec MLflow
+if __name__ == "__main__":
+# Premier run MLflow
+    mlflow.set_experiment("recommender-baseline")
+    with mlflow.start_run(run_name="baseline-mean"):
+        config = load_config()
+        if "model" in config:
+            # Logger les paramètres
+            mlflow.log_params(config["model"])
+        # Entraîner
+        rmse, model = train(config)
+        # Logger les métriques
+        mlflow.log_metric("rmse", rmse)
+        logger.info("Run MLflow enregistré!")
